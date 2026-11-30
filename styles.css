@@ -649,12 +649,136 @@ h1 {
 .info-card h3 { font-family: var(--font-heading); font-size: 0.98rem; font-weight: 800; margin-bottom: 0.3rem; }
 .info-card p { font-size: 0.82rem; color: var(--text-muted); }
 
+/* --- SEO Guide & FAQ Sections --- */
+.seo-section {
+    padding: 0 0 1.25rem;
+}
+
+.seo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.seo-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 0.55rem;
+}
+
+.seo-lead {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.85rem;
+    line-height: 1.65;
+}
+
+.seo-steps-list {
+    padding-right: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.seo-steps-list li strong {
+    color: var(--text-primary);
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.65rem;
+}
+
+.faq-item {
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+    border-color: var(--border-gold);
+}
+
+.faq-item summary {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-left: 1.75rem;
+    touch-action: manipulation;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--primary-gold);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
 footer {
     border-top: 1px solid var(--border-subtle);
     padding: 1.5rem 0;
     text-align: center;
     font-size: 0.82rem;
     color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-gold);
+}
+
+.footer-note {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
 }
 
 /* --- Mobile Breakpoints --- */
@@ -700,12 +824,20 @@ footer {
     .tasks-prompt-box { padding: 0.9rem 0.8rem; }
     .tasks-main-text { font-size: 0.96rem; }
 
-    .info-section { padding: 0.75rem 0 1.5rem; }
+    .info-section { padding: 0.75rem 0 1rem; }
     .info-grid { grid-template-columns: 1fr; gap: 0.6rem; }
     .info-card { display: flex; align-items: center; text-align: right; gap: 0.75rem; padding: 0.8rem 0.9rem; }
     .info-card .icon { font-size: 1.45rem; margin-bottom: 0; flex-shrink: 0; }
     .info-card h3 { font-size: 0.92rem; margin-bottom: 0.15rem; }
     .info-card p { font-size: 0.78rem; }
+
+    .seo-section { padding: 0 0 0.9rem; }
+    .seo-card { padding: 1rem 0.85rem; }
+    .seo-card h2 { font-size: 1rem; }
+    .seo-lead, .seo-steps-list { font-size: 0.82rem; }
+    .faq-item { padding: 0.65rem 0.8rem; }
+    .faq-item summary { font-size: 0.85rem; }
+    .faq-item p { font-size: 0.8rem; }
 
     footer { padding: 1.15rem 0 calc(1.15rem + env(safe-area-inset-bottom)); }
 }
